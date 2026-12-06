@@ -19,9 +19,10 @@
 - **跨站适配**：除 Pinterest 外，自动支持花瓣网、ArtStation（尝试升级 `4k` / `large`）、Behance、Pixiv，并可在任意普通网页点击插件图标扫描当前页大图。
 
 ### 安装与更新（Chrome / Edge）
-1. 在地址栏输入 `chrome://extensions/` 并打开右上角 **开发者模式（Developer mode）**。
-2. 点击 **加载已解压的扩展程序（Load unpacked）**，选择本项目根目录 `pinterest-hd-downloader`。
-3. 后续更新代码后，只需在 `chrome://extensions/` 点击卡片右下角 **刷新（↻）**，并按 `F5` 刷新目标网页即可。
+1. 从本仓库的 [Releases](https://github.com/qiahasu/pinterest-hd-downloader/releases) 下载最新压缩包并解压（或直接克隆本仓库）。
+2. 在地址栏输入 `chrome://extensions/` 并打开右上角 **开发者模式（Developer mode）**。
+3. 点击 **加载已解压的扩展程序（Load unpacked）**，选择解压后的扩展根目录（或 `pinterest-hd-downloader`）。
+4. 后续更新代码后，只需在 `chrome://extensions/` 点击卡片右下角 **刷新（↻）**，并按 `F5` 刷新目标网页即可。
 
 ### 运行单元测试
 ```bash
@@ -44,9 +45,10 @@ A lightweight, zero-dependency **Chrome Manifest V3** extension that resolves Pi
 - **Multi-Site Support**: Works out of the box on Pinterest, Huaban, ArtStation (`4k`/`large` upgrade), Behance, and Pixiv, plus on-demand image scanning on any webpage.
 
 ### Installation & Testing
-1. Open `chrome://extensions/` in Chrome/Edge and enable **Developer mode**.
-2. Click **Load unpacked** and select the `pinterest-hd-downloader` folder.
-3. Run unit tests locally with:
+1. Download and extract the latest archive from [Releases](https://github.com/qiahasu/pinterest-hd-downloader/releases) (or clone this repository).
+2. Open `chrome://extensions/` in Chrome/Edge and enable **Developer mode**.
+3. Click **Load unpacked** and select the extracted extension folder (`pinterest-hd-downloader`).
+4. Run unit tests locally with:
 ```bash
 npm test
 ```
@@ -56,3 +58,6 @@ npm test
 ## Privacy & Disclaimer / 隐私与免责声明
 - All network probing, format conversion, ZIP packing, and history storage run **100% locally** inside your browser. No data is sent to third-party servers.
 - Please respect image copyrights and platform terms of service when using this tool.
+
+## License
+[MIT](./LICENSE) © 2026 qiahasu
