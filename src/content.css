@@ -1,0 +1,198 @@
+/* Pinterest 高清原图抓取助手 v2.0 - 页面内悬浮控件样式 */
+
+#pphd-floating-bar {
+  position: fixed;
+  z-index: 2147483640;
+  display: none;
+  align-items: center;
+  gap: 5px;
+  user-select: none;
+}
+
+#pphd-floating-bar.pphd-visible {
+  display: inline-flex;
+}
+
+#pphd-floating-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e60023 0%, #c8001f 100%);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.18s ease, box-shadow 0.15s ease;
+  backdrop-filter: blur(6px);
+}
+
+#pphd-floating-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 8px 22px rgba(230, 0, 35, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.24) inset;
+}
+
+#pphd-floating-btn:active {
+  transform: scale(0.97);
+}
+
+#pphd-floating-btn.pphd-loading {
+  background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+  cursor: wait;
+}
+
+#pphd-floating-btn.pphd-success {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+}
+
+#pphd-floating-btn.pphd-error {
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+}
+
+#pphd-search-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(17, 24, 39, 0.85);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+  backdrop-filter: blur(6px);
+}
+
+#pphd-search-btn:hover {
+  background: #111827;
+  transform: translateY(-1px) scale(1.06);
+}
+
+#pphd-floating-btn .pphd-icon {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#pphd-floating-btn.pphd-loading .pphd-icon {
+  animation: pphd-spin 0.9s linear infinite;
+}
+
+@keyframes pphd-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 自动滚动采集提示条 */
+#pphd-autoscroll-banner {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483642;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(17, 24, 39, 0.92);
+  color: #f9fafb;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(8px);
+}
+
+#pphd-autoscroll-banner.pphd-visible {
+  display: inline-flex;
+}
+
+#pphd-autoscroll-banner .pphd-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: pphd-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes pphd-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+#pphd-autoscroll-banner button {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 8px;
+  background: #e60023;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#pphd-autoscroll-banner button:hover {
+  background: #c8001f;
+}
+
+/* 轻量提示 Toast */
+#pphd-toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483645;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.pphd-toast {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(17, 24, 39, 0.92);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  border-left: 4px solid #3b82f6;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  max-width: 320px;
+  word-break: break-word;
+}
+
+.pphd-toast.pphd-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pphd-toast.pphd-toast-success {
+  border-left-color: #22c55e;
+}
+
+.pphd-toast.pphd-toast-error {
+  border-left-color: #ef4444;
+}
