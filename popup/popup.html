@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinterest 高清原图抓取助手</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="图标" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">原图抓取助手 <span class="ver-tag">v2.0</span></h1>
+          <p class="brand-sub" id="statusSub">自动嗅探原图 / 动图 / 视频</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="count-badge" id="totalBadge">0 个</span>
+        <button type="button" class="icon-btn" id="rescanBtn" title="重新扫描当前页">刷新</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" data-tab="collect" id="tabBtnCollect">抓取列表</button>
+      <button type="button" class="nav-tab" data-tab="history" id="tabBtnHistory">下载记录 <span id="historyBadge">0</span></button>
+      <button type="button" class="nav-tab" data-tab="settings" id="tabBtnSettings">设置</button>
+    </nav>
+
+    <!-- 抓取列表页 -->
+    <section class="tab-panel" id="panelCollect">
+      <div class="toolbar" id="toolbar">
+        <div class="filter-row">
+          <select id="orientationFilter" title="方向与媒体类型筛选">
+            <option value="all">全部类型</option>
+            <option value="portrait">只要竖图</option>
+            <option value="landscape">只要横图</option>
+            <option value="animated">动图 / 视频</option>
+          </select>
+          <select id="minWidthFilter" title="最小像素宽度筛选">
+            <option value="0">不限宽度</option>
+            <option value="500">宽 ≥ 500px</option>
+            <option value="800">宽 ≥ 800px</option>
+            <option value="1200">宽 ≥ 1200px</option>
+          </select>
+          <label class="inline-check" title="批量跳过已经下载过的图片">
+            <input type="checkbox" id="skipDupCheckbox" />
+            <span>跳过已存</span>
+          </label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="chip-btn" id="selectAllBtn">全选</button>
+          <button type="button" class="chip-btn" id="invertSelectBtn">反选</button>
+          <button type="button" class="chip-btn" id="clearBtn">清空重扫</button>
+          <button type="button" class="chip-btn chip-accent" id="autoScrollBtn">自动下滑攒图</button>
+        </div>
+      </div>
+
+      <main class="content" id="contentArea">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-title" id="emptyTitle">正在检测当前页面...</div>
+          <p class="empty-desc" id="emptyDesc">打开 Pinterest、花瓣、ArtStation 或任意图集页面即可开始抓取。</p>
+          <div class="empty-actions">
+            <button type="button" class="primary-btn hidden" id="scanGenericBtn">扫描当前网页大图</button>
+            <button type="button" class="secondary-btn hidden" id="openPinterestBtn">打开 Pinterest</button>
+          </div>
+        </div>
+
+        <div class="pin-grid hidden" id="pinGrid"></div>
+      </main>
+
+      <footer class="footer" id="footer">
+        <div class="progress-wrap hidden" id="progressWrap">
+          <div class="progress-head">
+            <span id="progressText">准备下载...</span>
+            <button type="button" class="link-danger" id="cancelBatchBtn">停止</button>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="footer-actions">
+          <button type="button" class="primary-btn flex-1" id="downloadSelectedBtn" disabled>
+            下载选中（0）
+          </button>
+          <button type="button" class="zip-btn" id="downloadZipBtn" disabled title="将选中媒体打包成单个 ZIP 文件下载">
+            打包 ZIP
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 下载记录页 -->
+    <section class="tab-panel hidden" id="panelHistory">
+      <div class="history-toolbar">
+        <span class="history-tip" id="historySummary">共记录 0 次下载（已用于自动去重）</span>
+        <button type="button" class="chip-btn" id="clearHistoryBtn">清空记录</button>
+      </div>
+      <div class="content" id="historyContent">
+        <div class="empty-state" id="historyEmpty">
+          <div class="empty-title">还没有下载记录</div>
+          <p class="empty-desc">通过悬浮按钮、右键或批量抓取的原图、动图和视频都会自动记在这里。</p>
+        </div>
+        <div class="history-list hidden" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- 设置页 -->
+    <section class="tab-panel hidden" id="panelSettings">
+      <div class="content settings-body">
+        <div class="setting-group">
+          <label class="setting-label" for="folderInput">保存子目录（位于浏览器下载文件夹内）</label>
+          <input type="text" id="folderInput" class="setting-input" placeholder="Pinterest" spellcheck="false" autocomplete="off" />
+        </div>
+
+        <label class="setting-toggle">
+          <div>
+            <div class="setting-name">按画板 / 网站自动建子目录</div>
+            <div class="setting-desc">如存在画板标题则存入 子目录/画板名/</div>
+          </div>
+          <input type="checkbox" id="autoBoardToggle" />
+        </label>
+
+        <label class="setting-toggle">
+          <div>
+            <div class="setting-name">动图优先探测 .gif 原档</div>
+            <div class="setting-desc">检测到 GIF 标记时优先下动图而非静态封面</div>
+          </div>
+          <input type="checkbox" id="preferGifToggle" />
+        </label>
+
+        <label class="setting-toggle">
+          <div>
+            <div class="setting-name">按住 Alt 悬停秒下（或 Alt + D）</div>
+            <div class="setting-desc">按住 Alt 键划过图片立刻触发下载，省去点击</div>
+          </div>
+          <input type="checkbox" id="altHoverToggle" />
+        </label>
+
+        <label class="setting-toggle">
+          <div>
+            <div class="setting-name">普通网站也显示悬浮下载条</div>
+            <div class="setting-desc">关闭时仅在 Pinterest/花瓣/ArtStation/Behance/Pixiv 悬浮</div>
+          </div>
+          <input type="checkbox" id="genericHoverToggle" />
+        </label>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">WebP 自动转存格式</div>
+            <div class="setting-desc">批量或单张遇到静态 WebP 时本地转码</div>
+          </div>
+          <select id="convertWebpSelect" class="setting-select">
+            <option value="keep">保持原格式</option>
+            <option value="png">转为 PNG</option>
+            <option value="jpg">转为 JPG</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">批量最小体积过滤</div>
+            <div class="setting-desc">跳过小于指定大小的低清碎图</div>
+          </div>
+          <select id="minSizeSelect" class="setting-select">
+            <option value="0">不限制</option>
+            <option value="50">≥ 50 KB</option>
+            <option value="100">≥ 100 KB</option>
+            <option value="200">≥ 200 KB</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">以图搜图引擎</div>
+            <div class="setting-desc">点击悬浮条或卡片放大镜时使用的搜图网站</div>
+          </div>
+          <select id="searchEngineSelect" class="setting-select">
+            <option value="lens">Google Lens</option>
+            <option value="yandex">Yandex 搜图</option>
+            <option value="saucenao">SauceNAO</option>
+          </select>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../src/utils/pinimg.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
