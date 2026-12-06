@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "Pinterest 高清原图抓取助手",
+  "version": "2.0.0",
+  "description": "自动嗅探 Pinterest 及常用灵感站真·原图/GIF动图/短视频，支持历史记录去重、按画板归档、WebP转存、打包ZIP、Alt悬停秒下与一键搜原图。",
+  "permissions": [
+    "downloads",
+    "contextMenus",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Pinterest 高清原图抓取助手",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.pinterest.com/*",
+        "https://*.pinterest.jp/*",
+        "https://*.pinterest.co.uk/*",
+        "https://*.pinterest.de/*",
+        "https://*.pinterest.fr/*",
+        "https://*.pinterest.es/*",
+        "https://*.pinterest.it/*",
+        "https://*.pinterest.ca/*",
+        "https://*.pinterest.com.au/*",
+        "https://*.pinterest.co.kr/*",
+        "https://*.pinterest.kr/*",
+        "https://*.pinterest.ph/*",
+        "https://*.pinterest.at/*",
+        "https://*.pinterest.ch/*",
+        "https://*.pinterest.cl/*",
+        "https://*.pinterest.com.mx/*",
+        "https://*.pinterest.ie/*",
+        "https://*.pinterest.nz/*",
+        "https://*.pinterest.pt/*",
+        "https://*.pinterest.ru/*",
+        "https://*.pinterest.se/*",
+        "https://*.pinterest.dk/*",
+        "https://*.pinterest.nl/*",
+        "https://*.pinterest.tw/*",
+        "https://*.huaban.com/*",
+        "https://*.artstation.com/*",
+        "https://*.behance.net/*",
+        "https://*.pixiv.net/*"
+      ],
+      "js": [
+        "src/utils/pinimg.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

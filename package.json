@@ -1,0 +1,9 @@
+{
+  "name": "pinterest-hd-downloader",
+  "version": "2.0.0",
+  "description": "Pinterest 及常用灵感站原图/动图/视频抓取 Chrome 扩展（Manifest V3）",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

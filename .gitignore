@@ -1,0 +1,10 @@
+# 扩展签名私钥与打包产物（严禁上传私钥到公开仓库）
+*.pem
+*.crx
+
+# 依赖与系统临时文件
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
